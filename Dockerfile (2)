@@ -1,9 +1,0 @@
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      ttyd tmux nodejs curl ca-certificates bash procps \
- && rm -rf /var/lib/apt/lists/*
-WORKDIR /app
-COPY rd-tty-proxy.js keepalive.sh /app/
-RUN chmod +x /app/keepalive.sh
-ENV RD_TTYD_PORT=7681
-CMD ["bash","/app/keepalive.sh"]
